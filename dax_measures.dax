@@ -1,0 +1,155 @@
+// ============================================================================
+// NovaMart - DAX measures  (paste into Power BI Desktop: Modeling > New measure)
+// Tables: orders, order_items, customers, products, Date  (see README_PowerBI.md)
+// "Revenue" counts Delivered orders only; status lives on orders, and the
+// orders -> order_items relationship passes that filter down to the sales lines.
+// ============================================================================
+
+// ------------------------------------------------------------------ CORE
+Revenue =
+CALCULATE ( SUM ( order_items[net_sales] ), orders[order_status] = "Delivered" )
+
+Profit =
+CALCULATE ( SUM ( order_items[profit] ), orders[order_status] = "Delivered" )
+
+Profit Margin % = DIVIDE ( [Profit], [Revenue] )
+
+Gross Sales =
+CALCULATE ( SUM ( order_items[gross_sales] ), orders[order_status] = "Delivered" )
+
+Discount Given =
+CALCULATE ( SUM ( order_items[discount_amount] ), orders[order_status] = "Delivered" )
+
+Avg Discount % = DIVIDE ( [Discount Given], [Gross Sales] )
+
+Orders =
+CALCULATE ( DISTINCTCOUNT ( orders[order_id] ), orders[order_status] = "Delivered" )
+
+Units Sold =
+CALCULATE ( SUM ( order_items[quantity] ), orders[order_status] = "Delivered" )
+
+Active Customers =
+CALCULATE ( DISTINCTCOUNT ( orders[customer_id] ), orders[order_status] = "Delivered" )
+
+Avg Order Value = DIVIDE ( [Revenue], [Orders] )
+
+Revenue per Customer = DIVIDE ( [Revenue], [Active Customers] )
+
+Items per Order = DIVIDE ( [Units Sold], [Orders] )
+
+// ------------------------------------------------------------------ TIME INTELLIGENCE
+Revenue LY =
+CALCULATE ( [Revenue], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+
+Revenue YoY % = DIVIDE ( [Revenue] - [Revenue LY], [Revenue LY] )
+
+Profit LY =
+CALCULATE ( [Profit], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+
+Profit YoY % = DIVIDE ( [Profit] - [Profit LY], [Profit LY] )
+
+Revenue PM =
+CALCULATE ( [Revenue], DATEADD ( 'Date'[Date], -1, MONTH ) )
+
+Revenue MoM % = DIVIDE ( [Revenue] - [Revenue PM], [Revenue PM] )
+
+Revenue YTD =
+TOTALYTD ( [Revenue], 'Date'[Date] )
+
+Revenue Rolling 3M =                         // trailing 3-month revenue total, ending at the last date in context
+CALCULATE ( [Revenue], DATESINPERIOD ( 'Date'[Date], MAX ( 'Date'[Date] ), -3, MONTH ) )
+
+Festive Share % =                          // Oct + Nov share of selected period revenue
+DIVIDE (
+    CALCULATE ( [Revenue], 'Date'[Month Number] IN { 10, 11 } ),
+    [Revenue]
+)
+
+// ------------------------------------------------------------------ PRODUCT / DISCOUNT
+Revenue Share % =
+DIVIDE ( [Revenue], CALCULATE ( [Revenue], ALLSELECTED ( products ) ) )
+
+Category Rank =
+RANKX ( ALLSELECTED ( products[category] ), [Revenue], , DESC, DENSE )
+
+Loss-making Lines =
+CALCULATE (
+    COUNTROWS ( order_items ),
+    orders[order_status] = "Delivered",
+    FILTER ( order_items, order_items[profit] < 0 )
+)
+
+// "What-if" discount cap: create a parameter  Modeling > New parameter > Numeric range 0 to 0.30 step 0.05
+// (this creates table 'Discount Cap' and measure [Discount Cap Value]); then:
+Extra Discount Above Cap =
+SUMX (
+    FILTER ( order_items, RELATED ( orders[order_status] ) = "Delivered"
+                          && order_items[discount] > [Discount Cap Value] ),
+    order_items[gross_sales] * ( order_items[discount] - [Discount Cap Value] )
+)
+
+Profit With Cap = [Profit] + [Extra Discount Above Cap]
+
+Profit Uplift % = DIVIDE ( [Profit With Cap], [Profit] ) - 1
+
+// ------------------------------------------------------------------ RETURNS / OPERATIONS
+Total Orders (all statuses) = DISTINCTCOUNT ( orders[order_id] )
+
+Return Rate % =
+DIVIDE ( CALCULATE ( DISTINCTCOUNT ( orders[order_id] ), orders[order_status] = "Returned" ),
+         [Total Orders (all statuses)] )
+
+Cancel Rate % =
+DIVIDE ( CALCULATE ( DISTINCTCOUNT ( orders[order_id] ), orders[order_status] = "Cancelled" ),
+         [Total Orders (all statuses)] )
+
+Avg Delivery Days = AVERAGE ( orders[delivery_days] )
+
+Lost Revenue (Returned + Cancelled) =
+CALCULATE ( SUM ( order_items[net_sales] ), orders[order_status] IN { "Returned", "Cancelled" } )
+
+// ------------------------------------------------------------------ CUSTOMERS
+New Customers =                             // customers whose first delivered order falls in the selected period
+VAR _FirstOrders =
+    ADDCOLUMNS (
+        VALUES ( orders[customer_id] ),
+        "@First", CALCULATE ( MIN ( orders[order_date] ), ALL ( 'Date' ), orders[order_status] = "Delivered" )
+    )
+RETURN
+COUNTROWS ( FILTER ( _FirstOrders, [@First] >= MIN ( 'Date'[Date] ) && [@First] <= MAX ( 'Date'[Date] ) ) )
+
+Repeat Customer % =
+VAR _Cust =
+    ADDCOLUMNS ( VALUES ( orders[customer_id] ), "@Orders", [Orders] )
+RETURN
+DIVIDE ( COUNTROWS ( FILTER ( _Cust, [@Orders] > 1 ) ), COUNTROWS ( FILTER ( _Cust, [@Orders] >= 1 ) ) )
+
+// ------------------------------------------------------------------ CALCULATED COLUMNS on 'customers' (RFM)
+// Snapshot date = 31-Dec-2025. Add these as calculated columns (not measures).
+// Recency_Days =
+//     VAR _last = CALCULATE ( MAX ( orders[order_date] ), orders[order_status] = "Delivered" )
+//     RETURN IF ( NOT ISBLANK ( _last ), DATEDIFF ( _last, DATE ( 2025, 12, 31 ), DAY ) )
+//
+// Frequency =
+//     CALCULATE ( DISTINCTCOUNT ( orders[order_id] ), orders[order_status] = "Delivered" )
+//
+// Monetary =
+//     CALCULATE ( [Revenue] )                      -- context transition
+//
+// R_Score =
+//     VAR _n = CALCULATE ( COUNTROWS ( customers ), NOT ISBLANK ( customers[Recency_Days] ), ALL ( customers ) )
+//     RETURN IF ( ISBLANK ( customers[Recency_Days] ), BLANK (),
+//         4 - INT ( ( RANKX ( FILTER ( ALL ( customers ), NOT ISBLANK ( customers[Recency_Days] ) ),
+//                             customers[Recency_Days], , ASC, DENSE ) - 1 ) / _n * 4 ) )   -- 4 = most recent
+//     -- (use the same pattern for F_Score and M_Score, ordering DESC on Frequency / Monetary
+//     --  and score = 4 - INT(...) so that 4 = best)
+//
+// RFM Segment =
+//     SWITCH ( TRUE (),
+//         ISBLANK ( customers[R_Score] ),                                     "No purchases",
+//         customers[R_Score] = 4 && customers[F_Score] >= 3 && customers[M_Score] >= 3, "Champions",
+//         customers[R_Score] >= 3 && customers[F_Score] >= 2,                 "Loyal",
+//         customers[R_Score] = 4,                                             "New / Recent",
+//         customers[R_Score] <= 2 && customers[F_Score] >= 3,                 "At Risk",
+//         customers[R_Score] = 1,                                             "Lost",
+//         "Needs Attention" )

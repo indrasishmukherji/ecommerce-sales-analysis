@@ -1,0 +1,121 @@
+product_id,product_name,category,sub_category,cost_price,unit_price,unit_margin,margin_pct
+P0001,Smartphones Model A1,Electronics,Smartphones,18743.42,21500.0,2756.58,0.1282
+P0002,Smartphones Model B2,Electronics,Smartphones,20125.82,23500.0,3374.18,0.1436
+P0003,Smartphones Model C3,Electronics,Smartphones,26640.82,35350.0,8709.18,0.2464
+P0004,Smartphones Model D4,Electronics,Smartphones,14644.37,17480.0,2835.63,0.1622
+P0005,Smartphones Model E5,Electronics,Smartphones,9236.54,11020.0,1783.46,0.1618
+P0006,Smartphones Model F6,Electronics,Smartphones,25620.34,29340.0,3719.66,0.1268
+P0007,Headphones Model A7,Electronics,Headphones,3965.93,4790.0,824.07,0.172
+P0008,Headphones Model B8,Electronics,Headphones,4572.81,5700.0,1127.19,0.1978
+P0009,Headphones Model C9,Electronics,Headphones,5806.18,6930.0,1123.82,0.1622
+P0010,Headphones Model D10,Electronics,Headphones,4416.01,6290.0,1873.99,0.2979
+P0011,Headphones Model E11,Electronics,Headphones,2130.88,2470.0,339.12,0.1373
+P0012,Headphones Model F12,Electronics,Headphones,4703.19,5450.0,746.81,0.137
+P0013,Laptops Model A13,Electronics,Laptops,36442.07,43910.0,7467.93,0.1701
+P0014,Laptops Model B14,Electronics,Laptops,39910.52,56200.0,16289.48,0.2898
+P0015,Laptops Model C15,Electronics,Laptops,54367.57,70180.0,15812.43,0.2253
+P0016,Laptops Model D16,Electronics,Laptops,55560.61,66190.0,10629.39,0.1606
+P0017,Laptops Model E17,Electronics,Laptops,57559.79,67520.0,9960.21,0.1475
+P0018,Laptops Model F18,Electronics,Laptops,71279.52,84920.0,13640.48,0.1606
+P0019,Smartwatches Model A19,Electronics,Smartwatches,13467.73,15580.0,2112.27,0.1356
+P0020,Smartwatches Model B20,Electronics,Smartwatches,12927.31,15550.0,2622.69,0.1687
+P0021,Smartwatches Model C21,Electronics,Smartwatches,6129.63,7460.0,1330.37,0.1783
+P0022,Smartwatches Model D22,Electronics,Smartwatches,8253.95,10620.0,2366.05,0.2228
+P0023,Smartwatches Model E23,Electronics,Smartwatches,16384.43,20770.0,4385.57,0.2111
+P0024,Smartwatches Model F24,Electronics,Smartwatches,14542.91,17460.0,2917.09,0.1671
+P0025,Men's Wear Model A25,Fashion,Men's Wear,984.7,2070.0,1085.3,0.5243
+P0026,Men's Wear Model B26,Fashion,Men's Wear,539.11,920.0,380.89,0.414
+P0027,Men's Wear Model C27,Fashion,Men's Wear,1672.59,2680.0,1007.41,0.3759
+P0028,Men's Wear Model D28,Fashion,Men's Wear,642.43,1190.0,547.57,0.4601
+P0029,Men's Wear Model E29,Fashion,Men's Wear,1060.59,2130.0,1069.41,0.5021
+P0030,Men's Wear Model F30,Fashion,Men's Wear,1013.26,1830.0,816.74,0.4463
+P0031,Women's Wear Model A31,Fashion,Women's Wear,2127.94,3460.0,1332.06,0.385
+P0032,Women's Wear Model B32,Fashion,Women's Wear,1605.02,2950.0,1344.98,0.4559
+P0033,Women's Wear Model C33,Fashion,Women's Wear,1796.14,3340.0,1543.86,0.4622
+P0034,Women's Wear Model D34,Fashion,Women's Wear,1394.94,2620.0,1225.06,0.4676
+P0035,Women's Wear Model E35,Fashion,Women's Wear,2307.96,4250.0,1942.04,0.457
+P0036,Women's Wear Model F36,Fashion,Women's Wear,1775.73,3620.0,1844.27,0.5095
+P0037,Footwear Model A37,Fashion,Footwear,829.56,1370.0,540.44,0.3945
+P0038,Footwear Model B38,Fashion,Footwear,1956.78,2820.0,863.22,0.3061
+P0039,Footwear Model C39,Fashion,Footwear,1454.33,2260.0,805.67,0.3565
+P0040,Footwear Model D40,Fashion,Footwear,3521.53,5720.0,2198.47,0.3843
+P0041,Footwear Model E41,Fashion,Footwear,1331.12,2620.0,1288.88,0.4919
+P0042,Footwear Model F42,Fashion,Footwear,3890.62,6850.0,2959.38,0.432
+P0043,Accessories Model A43,Fashion,Accessories,1544.71,3280.0,1735.29,0.5291
+P0044,Accessories Model B44,Fashion,Accessories,1948.35,3200.0,1251.65,0.3911
+P0045,Accessories Model C45,Fashion,Accessories,401.37,850.0,448.63,0.5278
+P0046,Accessories Model D46,Fashion,Accessories,738.93,1240.0,501.07,0.4041
+P0047,Accessories Model E47,Fashion,Accessories,213.47,380.0,166.53,0.4382
+P0048,Accessories Model F48,Fashion,Accessories,1582.42,2490.0,907.58,0.3645
+P0049,Cookware Model A49,Home & Kitchen,Cookware,485.52,770.0,284.48,0.3695
+P0050,Cookware Model B50,Home & Kitchen,Cookware,3032.2,4300.0,1267.8,0.2948
+P0051,Cookware Model C51,Home & Kitchen,Cookware,765.82,1300.0,534.18,0.4109
+P0052,Cookware Model D52,Home & Kitchen,Cookware,2987.75,4630.0,1642.25,0.3547
+P0053,Cookware Model E53,Home & Kitchen,Cookware,491.95,690.0,198.05,0.287
+P0054,Cookware Model F54,Home & Kitchen,Cookware,3929.92,5320.0,1390.08,0.2613
+P0055,Furniture Model A55,Home & Kitchen,Furniture,6660.87,10160.0,3499.13,0.3444
+P0056,Furniture Model B56,Home & Kitchen,Furniture,15700.9,22430.0,6729.1,0.3
+P0057,Furniture Model C57,Home & Kitchen,Furniture,20865.44,28150.0,7284.56,0.2588
+P0058,Furniture Model D58,Home & Kitchen,Furniture,13154.16,18890.0,5735.84,0.3036
+P0059,Furniture Model E59,Home & Kitchen,Furniture,21498.94,26860.0,5361.06,0.1996
+P0060,Furniture Model F60,Home & Kitchen,Furniture,16538.07,24270.0,7731.93,0.3186
+P0061,Decor Model A61,Home & Kitchen,Decor,2437.93,3630.0,1192.07,0.3284
+P0062,Decor Model B62,Home & Kitchen,Decor,3650.19,4800.0,1149.81,0.2395
+P0063,Decor Model C63,Home & Kitchen,Decor,1718.81,2690.0,971.19,0.361
+P0064,Decor Model D64,Home & Kitchen,Decor,2346.26,3600.0,1253.74,0.3483
+P0065,Decor Model E65,Home & Kitchen,Decor,2141.14,3120.0,978.86,0.3137
+P0066,Decor Model F66,Home & Kitchen,Decor,284.74,380.0,95.26,0.2507
+P0067,Appliances Model A67,Home & Kitchen,Appliances,11737.22,17560.0,5822.78,0.3316
+P0068,Appliances Model B68,Home & Kitchen,Appliances,6601.09,9160.0,2558.91,0.2794
+P0069,Appliances Model C69,Home & Kitchen,Appliances,7630.16,11030.0,3399.84,0.3082
+P0070,Appliances Model D70,Home & Kitchen,Appliances,6201.7,9350.0,3148.3,0.3367
+P0071,Appliances Model E71,Home & Kitchen,Appliances,10741.55,13890.0,3148.45,0.2267
+P0072,Appliances Model F72,Home & Kitchen,Appliances,10755.35,13660.0,2904.65,0.2126
+P0073,Skincare Model A73,Beauty & Personal Care,Skincare,157.64,300.0,142.36,0.4745
+P0074,Skincare Model B74,Beauty & Personal Care,Skincare,284.62,710.0,425.38,0.5991
+P0075,Skincare Model C75,Beauty & Personal Care,Skincare,876.88,2270.0,1393.12,0.6137
+P0076,Skincare Model D76,Beauty & Personal Care,Skincare,1008.65,2090.0,1081.35,0.5174
+P0077,Skincare Model E77,Beauty & Personal Care,Skincare,261.09,580.0,318.91,0.5498
+P0078,Skincare Model F78,Beauty & Personal Care,Skincare,830.07,1650.0,819.93,0.4969
+P0079,Haircare Model A79,Beauty & Personal Care,Haircare,1027.36,2070.0,1042.64,0.5037
+P0080,Haircare Model B80,Beauty & Personal Care,Haircare,829.14,1620.0,790.86,0.4882
+P0081,Haircare Model C81,Beauty & Personal Care,Haircare,407.89,920.0,512.11,0.5566
+P0082,Haircare Model D82,Beauty & Personal Care,Haircare,235.34,560.0,324.66,0.5798
+P0083,Haircare Model E83,Beauty & Personal Care,Haircare,1114.43,2240.0,1125.57,0.5025
+P0084,Haircare Model F84,Beauty & Personal Care,Haircare,695.15,1400.0,704.85,0.5035
+P0085,Fragrances Model A85,Beauty & Personal Care,Fragrances,1293.56,2540.0,1246.44,0.4907
+P0086,Fragrances Model B86,Beauty & Personal Care,Fragrances,385.19,920.0,534.81,0.5813
+P0087,Fragrances Model C87,Beauty & Personal Care,Fragrances,471.13,1030.0,558.87,0.5426
+P0088,Fragrances Model D88,Beauty & Personal Care,Fragrances,1161.35,2110.0,948.65,0.4496
+P0089,Fragrances Model E89,Beauty & Personal Care,Fragrances,1696.07,4210.0,2513.93,0.5971
+P0090,Fragrances Model F90,Beauty & Personal Care,Fragrances,518.94,840.0,321.06,0.3822
+P0091,Gym Equipment Model A91,Sports & Fitness,Gym Equipment,949.81,1570.0,620.19,0.395
+P0092,Gym Equipment Model B92,Sports & Fitness,Gym Equipment,7103.61,11310.0,4206.39,0.3719
+P0093,Gym Equipment Model C93,Sports & Fitness,Gym Equipment,4761.79,7030.0,2268.21,0.3226
+P0094,Gym Equipment Model D94,Sports & Fitness,Gym Equipment,7675.03,11310.0,3634.97,0.3214
+P0095,Gym Equipment Model E95,Sports & Fitness,Gym Equipment,8282.37,12060.0,3777.63,0.3132
+P0096,Gym Equipment Model F96,Sports & Fitness,Gym Equipment,7252.93,9960.0,2707.07,0.2718
+P0097,Outdoor Model A97,Sports & Fitness,Outdoor,2640.54,4490.0,1849.46,0.4119
+P0098,Outdoor Model B98,Sports & Fitness,Outdoor,3210.22,4720.0,1509.78,0.3199
+P0099,Outdoor Model C99,Sports & Fitness,Outdoor,3674.38,5040.0,1365.62,0.271
+P0100,Outdoor Model D100,Sports & Fitness,Outdoor,4238.85,7160.0,2921.15,0.408
+P0101,Outdoor Model E101,Sports & Fitness,Outdoor,1497.52,2280.0,782.48,0.3432
+P0102,Outdoor Model F102,Sports & Fitness,Outdoor,666.69,1020.0,353.31,0.3464
+P0103,Yoga Model A103,Sports & Fitness,Yoga,826.82,1430.0,603.18,0.4218
+P0104,Yoga Model B104,Sports & Fitness,Yoga,749.76,1160.0,410.24,0.3537
+P0105,Yoga Model C105,Sports & Fitness,Yoga,2213.09,3110.0,896.91,0.2884
+P0106,Yoga Model D106,Sports & Fitness,Yoga,788.64,1220.0,431.36,0.3536
+P0107,Yoga Model E107,Sports & Fitness,Yoga,535.8,740.0,204.2,0.2759
+P0108,Yoga Model F108,Sports & Fitness,Yoga,1749.96,2490.0,740.04,0.2972
+P0109,Books Model A109,Books & Stationery,Books,215.67,340.0,124.33,0.3657
+P0110,Books Model B110,Books & Stationery,Books,294.5,490.0,195.5,0.399
+P0111,Books Model C111,Books & Stationery,Books,244.39,360.0,115.61,0.3211
+P0112,Books Model D112,Books & Stationery,Books,342.28,520.0,177.72,0.3418
+P0113,Books Model E113,Books & Stationery,Books,184.45,280.0,95.55,0.3412
+P0114,Books Model F114,Books & Stationery,Books,277.96,470.0,192.04,0.4086
+P0115,Office Supplies Model A115,Books & Stationery,Office Supplies,810.84,1250.0,439.16,0.3513
+P0116,Office Supplies Model B116,Books & Stationery,Office Supplies,138.43,250.0,111.57,0.4463
+P0117,Office Supplies Model C117,Books & Stationery,Office Supplies,430.61,640.0,209.39,0.3272
+P0118,Office Supplies Model D118,Books & Stationery,Office Supplies,1265.58,1870.0,604.42,0.3232
+P0119,Office Supplies Model E119,Books & Stationery,Office Supplies,305.33,530.0,224.67,0.4239
+P0120,Office Supplies Model F120,Books & Stationery,Office Supplies,490.52,790.0,299.48,0.3791

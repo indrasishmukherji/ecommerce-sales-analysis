@@ -1,0 +1,10 @@
+table,issue_fixed,rows_affected
+customers,Removed duplicate customer rows,25
+customers,Standardised city text (trim / case),189
+customers,Standardised gender labels,40
+customers,Imputed missing age with segment median,90
+customers,Missing email set to 'unknown',60
+orders,Removed duplicate orders,60
+orders,Missing payment method -> 'Unknown',240
+orders,Fixed ship_date earlier than order_date (re-derived from ship mode),30
+order_items,Dropped line items with invalid quantity (<=0),20

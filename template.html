@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NovaMart Sales Dashboard</title>
+<meta name="claude:search" content="Interactive e-commerce sales dashboard for a fictional Indian online retailer, 2024 to 2025. Filter by year, category and region to see revenue, profit, margin, orders and average order value, with charts for monthly trend, category performance, discount bands and regions. Similar to a Power BI sales report.">
+<style>
+:root{--bg:#f5f7fa;--card:#fff;--tx:#1f2933;--mut:#52606d;--bd:#e4e7eb;--pri:#1f4e79;--acc:#e8833a;--bad:#c0392b;--good:#2e8b57;--grid:#e4e7eb;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1720;--card:#17212b;--tx:#e6edf3;--mut:#9aa7b4;--bd:#273340;--pri:#6fa8dc;--acc:#f0a35e;--bad:#e5655a;--good:#4fb783;--grid:#273340;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1720;--card:#17212b;--tx:#e6edf3;--mut:#9aa7b4;--bd:#273340;--pri:#6fa8dc;--acc:#f0a35e;--bad:#e5655a;--good:#4fb783;--grid:#273340;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;line-height:1.4}
+header{background:var(--pri);color:#fff;padding:16px 20px}
+header h1{margin:0;font-size:1.3rem}header p{margin:2px 0 0;font-size:.85rem;opacity:.85}
+main{max-width:1200px;margin:0 auto;padding:14px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:14px}
+.filters label{display:flex;flex-direction:column;font-size:.75rem;color:var(--mut);gap:3px}
+select,button{font:inherit;padding:7px 10px;border:1px solid var(--bd);border-radius:6px;background:var(--card);color:var(--tx)}
+button{cursor:pointer}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:12px 14px}
+.kpi small{color:var(--mut);font-size:.75rem;text-transform:uppercase;letter-spacing:.03em}
+.kpi b{display:block;font-size:1.55rem;color:var(--pri);margin-top:2px}
+.insight{background:var(--card);border-left:4px solid var(--acc);border-radius:6px;padding:10px 14px;margin-bottom:14px;font-size:.92rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:12px}
+.card h2{margin:0 0 8px;font-size:.95rem;color:var(--tx)}
+.box{position:relative;height:270px}
+footer{color:var(--mut);font-size:.75rem;text-align:center;padding:16px}
+</style>
+</head>
+<body>
+<header><h1>NovaMart: Sales &amp; Profit Dashboard</h1><p>Fictional Indian e-commerce retailer · Jan 2024 – Dec 2025 · Revenue = net sales of delivered orders (INR)</p></header>
+<main>
+<div class="filters">
+<label>Year<select id="fy"></select></label>
+<label>Category<select id="fc"></select></label>
+<label>Region<select id="fr"></select></label>
+<button id="rs">Reset filters</button>
+</div>
+<div class="kpis" id="kpis"></div>
+<div class="insight" id="ins"></div>
+<div class="grid">
+<div class="card"><h2>Monthly revenue</h2><div class="box"><canvas id="c1"></canvas></div></div>
+<div class="card"><h2>Revenue by category</h2><div class="box"><canvas id="c2"></canvas></div></div>
+<div class="card"><h2>Profit margin by category</h2><div class="box"><canvas id="c3"></canvas></div></div>
+<div class="card"><h2>Profit margin by discount band</h2><div class="box"><canvas id="c4"></canvas></div></div>
+<div class="card"><h2>Revenue by region</h2><div class="box"><canvas id="c5"></canvas></div></div>
+<div class="card"><h2>Revenue by customer segment</h2><div class="box"><canvas id="c6"></canvas></div></div>
+</div>
+</main>
+<footer>Synthetic data created for a portfolio project (SQL · Python · Excel · Power BI). Built from the cleaned dataset; all numbers recalculate with the filters.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+const D=/*DATA*/;
+// line: [orderIdx, yearMonthIdx(0-23), cat, region, segment, discountBand, qty, net, profit]
+const $=id=>document.getElementById(id), st={y:-1,c:-1,r:-1};
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const M=v=>"₹"+(v/1e6).toFixed(1)+"M", P=v=>(v*100).toFixed(1)+"%";
+function fill(id,arr,all){$(id).innerHTML=`<option value="-1">${all}</option>`+arr.map((a,i)=>`<option value="${i}">${a}</option>`).join("")}
+fill("fy",["2024","2025"],"All years");fill("fc",D.cats,"All categories");fill("fr",D.regions,"All regions");
+[["fy","y"],["fc","c"],["fr","r"]].forEach(([id,k])=>$(id).onchange=e=>{st[k]=+e.target.value;render()});
+$("rs").onclick=()=>{st.y=st.c=st.r=-1;["fy","fc","fr"].forEach(i=>$(i).value=-1);render()};
+const rows=()=>D.lines.filter(l=>(st.y<0||(l[1]/12|0)===st.y)&&(st.c<0||l[2]===st.c)&&(st.r<0||l[3]===st.r));
+function by(rs,k,n){const a=Array(n).fill(0),p=Array(n).fill(0);rs.forEach(l=>{a[l[k]]+=l[7];p[l[k]]+=l[8]});return[a,p]}
+let ch={};
+function mk(id,type,opt){const x=css("--mut"),g=css("--grid");const o=Object.assign({responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}}},opt||{});
+ if(type!=="doughnut")o.scales={x:{ticks:{color:x},grid:{color:g}},y:{ticks:{color:x},grid:{color:g},beginAtZero:true},...(opt&&opt.scales)};
+ else o.plugins.legend={position:"right",labels:{color:x}};
+ return new Chart($(id),{type,data:{labels:[],datasets:[]},options:o})}
+function build(){Object.values(ch).forEach(c=>c.destroy());
+ const ax=(f)=>({y:{ticks:{callback:f}}});
+ ch.c1=mk("c1","line",{plugins:{legend:{labels:{color:css("--mut")}}},scales:{y:{ticks:{callback:v=>M(v)}}}});
+ ch.c2=mk("c2","bar",{indexAxis:"y",scales:{x:{ticks:{callback:v=>M(v)}}}});
+ ch.c3=mk("c3","bar",{scales:{y:{ticks:{callback:v=>v+"%"}}}});
+ ch.c4=mk("c4","bar",{scales:{y:{ticks:{callback:v=>v+"%"}}}});
+ ch.c5=mk("c5","bar",{indexAxis:"y",scales:{x:{ticks:{callback:v=>M(v)}}}});
+ ch.c6=mk("c6","doughnut",{});}
+function set(c,labels,data,colors,extra){c.data.labels=labels;c.data.datasets=[Object.assign({data,backgroundColor:colors,borderColor:colors},extra||{})];c.update()}
+function render(){
+ const rs=rows(),rev=rs.reduce((s,l)=>s+l[7],0),pr=rs.reduce((s,l)=>s+l[8],0),un=rs.reduce((s,l)=>s+l[6],0),od=new Set(rs.map(l=>l[0])).size;
+ $("kpis").innerHTML=[["Revenue",M(rev)],["Profit",M(pr)],["Profit margin",rev?P(pr/rev):"–"],["Orders",od.toLocaleString("en-IN")],["Avg order value",od?"₹"+Math.round(rev/od).toLocaleString("en-IN"):"–"],["Units sold",un.toLocaleString("en-IN")]]
+  .map(([a,b])=>`<div class="card kpi"><small>${a}</small><b>${b}</b></div>`).join("");
+ const pri=css("--pri"),acc=css("--acc"),bad=css("--bad"),mut=css("--mut");
+ // monthly
+ const ys=st.y<0?[0,1]:[st.y],ds=ys.map(y=>{const a=Array(12).fill(0);rs.forEach(l=>{if((l[1]/12|0)===y)a[l[1]%12]+=l[7]});
+  return{label:String(2024+y),data:a,borderColor:y?pri:mut,backgroundColor:y?pri:mut,tension:.25,borderWidth:y?3:2,pointRadius:3}});
+ if(st.y<0)ds[0].borderColor=ds[0].backgroundColor=mut;if(st.y===0)ds[0].borderColor=ds[0].backgroundColor=pri;
+ ch.c1.data.labels=MON;ch.c1.data.datasets=ds;ch.c1.update();
+ // category
+ const [cr,cp]=by(rs,2,D.cats.length),ord=D.cats.map((_,i)=>i).sort((a,b)=>cr[b]-cr[a]);
+ set(ch.c2,ord.map(i=>D.cats[i]),ord.map(i=>cr[i]),pri);
+ const mg=ord.map(i=>cr[i]?+(100*cp[i]/cr[i]).toFixed(1):0);
+ set(ch.c3,ord.map(i=>D.cats[i]),mg,mg.map(v=>v>=30?css("--good"):v>=20?acc:bad));
+ // discount bands
+ const [br,bp]=by(rs,5,D.bands.length),bm=br.map((v,i)=>v?+(100*bp[i]/v).toFixed(1):0);
+ set(ch.c4,D.bands,bm,[pri,pri,acc,bad]);
+ // region, segment
+ const [rr]=by(rs,3,D.regions.length),ro=D.regions.map((_,i)=>i).sort((a,b)=>rr[b]-rr[a]);
+ set(ch.c5,ro.map(i=>D.regions[i]),ro.map(i=>rr[i]),pri);
+ const [sr]=by(rs,4,D.segs.length);
+ set(ch.c6,D.segs,sr,[pri,acc,css("--good")],{borderColor:css("--card")});
+ // insight
+ const t=ord[0];let msg="No data for this selection.";
+ if(rev){msg=`<b>${D.cats[t]}</b> is ${P(cr[t]/rev)} of revenue at a ${cr[t]?P(cp[t]/cr[t]):"–"} margin.`;
+  if(br[0]&&br[3])msg+=` Margin falls from <b>${bm[0]}%</b> with no discount to <b>${bm[3]}%</b> at 21–30% off.`}
+ $("ins").innerHTML="💡 "+msg;
+}
+build();render();
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{build();render()});
+</script>
+</body>
+</html>
